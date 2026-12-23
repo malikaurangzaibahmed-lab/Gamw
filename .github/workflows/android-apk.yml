@@ -38,15 +38,17 @@ jobs:
 
       - name: Create CI debug signing key
         run: |
+          mkdir -p "$HOME/.android"
           keytool -genkeypair -v \
-            -keystore debug.keystore \
+            -keystore "$HOME/.android/debug.keystore" \
             -storepass android \
-            -alias android \
+            -alias androiddebugkey \
             -keypass android \
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey
 
       - name: Build debug APK
         run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
