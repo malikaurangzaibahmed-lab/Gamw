@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Atlas Horizon</string>
+    <string name="default_web_client_id" translatable="false">REPLACE_WITH_FIREBASE_WEB_CLIENT_ID</string>
 </resources>
