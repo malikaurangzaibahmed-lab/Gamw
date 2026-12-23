@@ -1,0 +1,6 @@
+{
+  "name": "Atlas Horizon",
+  "description": "Proper 3D open-world multi-biome 2000x3000km procedural continent with drivable cars, flyable planes, swarm combat, crafting, dynamic weather, world bosses, and real-time Google Sign-In multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "Player Profile",
+      "description": "Private persistent player progression, resources, upgrades, and spawn state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Public in-game explorer name." },
+        "avatarColorHex": { "type": "string", "description": "Hex tint for the player suit." },
+        "vehicleAccentHex": { "type": "string", "description": "Hex tint for vehicles and aircraft." },
+        "level": { "type": "integer", "description": "Current explorer level." },
+        "xp": { "type": "integer", "description": "Accumulated experience points." },
+        "kills": { "type": "integer", "description": "Total swarm enemies defeated." },
+        "bossesDefeated": { "type": "integer", "description": "Total world boss victories." },
+        "wood": { "type": "integer", "description": "Gathered timber." },
+        "stone": { "type": "integer", "description": "Gathered stone." },
+        "crystal": { "type": "integer", "description": "Gathered energy crystals." },
+        "scrap": { "type": "integer", "description": "Salvaged vehicle/drone scrap." },
+        "fuel": { "type": "integer", "description": "Fuel cells for boost and aircraft." },
+        "weaponLevel": { "type": "integer", "description": "Melee and pulse weapon tier." },
+        "armorLevel": { "type": "integer", "description": "Suit HP and defense tier." },
+        "vehicleLevel": { "type": "integer", "description": "SUV and coupe turbo/durability tier." },
+        "planeLevel": { "type": "integer", "description": "Plane thrust and wing agility tier." },
+        "discoveredWaystones": { "type": "array", "description": "Up to 32 discovered waystone IDs." },
+        "lastX": { "type": "number", "description": "Last saved world X in meters." },
+        "lastY": { "type": "number", "description": "Last saved world Y in meters." },
+        "lastZ": { "type": "number", "description": "Last saved world Z in meters." },
+        "lastBiome": { "type": "string", "description": "Last saved biome identifier." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": [
+        "userId", "displayName", "avatarColorHex", "vehicleAccentHex",
+        "level", "xp", "kills", "bossesDefeated",
+        "wood", "stone", "crystal", "scrap", "fuel",
+        "weaponLevel", "armorLevel", "vehicleLevel", "planeLevel",
+        "discoveredWaystones", "lastX", "lastY", "lastZ", "lastBiome",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "PlayerPresence": {
+      "title": "Sector Player Presence",
+      "description": "Real-time multiplayer position and mode state sharded by 10km world sector.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Authenticated player UID." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "mode": { "type": "string", "enum": ["FOOT", "SUV", "COUPE", "PLANE", "GLIDER"] },
+        "accentHex": { "type": "string", "description": "Accent color hex for avatar/vehicle." },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "vx": { "type": "number" },
+        "vz": { "type": "number" },
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "roll": { "type": "number" },
+        "hp": { "type": "integer" },
+        "maxHp": { "type": "integer" },
+        "actionState": { "type": "string", "enum": ["IDLE", "MOVE", "ATTACK", "BOOST", "DODGE"] },
+        "sectorKey": { "type": "string", "description": "10km sector identifier matching parent path." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "uid", "displayName", "mode", "accentHex",
+        "x", "y", "z", "vx", "vz", "yaw", "pitch", "roll",
+        "hp", "maxHp", "actionState", "sectorKey", "updatedAt"
+      ]
+    },
+    "WorldBoss": {
+      "title": "World Boss",
+      "description": "Shared multiplayer Colossus boss state anchored in each biome.",
+      "type": "object",
+      "properties": {
+        "bossId": { "type": "string" },
+        "biome": { "type": "string", "enum": ["COAST", "HIGHLANDS", "CANYON", "TUNDRA", "CALDERA"] },
+        "name": { "type": "string" },
+        "x": { "type": "number" },
+        "z": { "type": "number" },
+        "hp": { "type": "integer" },
+        "maxHp": { "type": "integer" },
+        "phase": { "type": "integer" },
+        "lastAttackerUid": { "type": "string" },
+        "lastAttackerName": { "type": "string" },
+        "defeatedCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bossId", "biome", "name", "x", "z", "hp", "maxHp",
+        "phase", "lastAttackerUid", "lastAttackerName", "defeatedCount", "active", "updatedAt"
+      ]
+    },
+    "WorldBeacon": {
+      "title": "World Beacon Flare",
+      "description": "Player-dropped sky flare visible across the continent map and 3D sky.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "label": { "type": "string" },
+        "biome": { "type": "string" },
+        "colorHex": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "ownerName", "label", "biome", "colorHex",
+        "x", "y", "z", "active", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private persistent player profile and upgrade inventory."
+    },
+    "/sectors/{sectorKey}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerPresence" },
+      "description": "Real-time sector-sharded player presence for multiplayer visibility."
+    },
+    "/bosses/{bossId}": {
+      "schema": { "$ref": "#/entities/WorldBoss" },
+      "description": "Shared biome world boss health and raid state."
+    },
+    "/beacons/{beaconId}": {
+      "schema": { "$ref": "#/entities/WorldBeacon" },
+      "description": "Player-placed sky flare beacons across the 2000x3000km continent."
+    }
+  }
+}
